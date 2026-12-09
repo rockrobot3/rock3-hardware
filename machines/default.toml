@@ -11,9 +11,9 @@ mode = "host"
 # mate 集；feeds 位号集在本档内闭合、不得自环。⑦-c（额定加总）待件 demands 数据面
 # 归批N2。hdr_pin[k] ↔ signal[k] 位序对应（丝印序即信号序）；同一逻辑信号占多个
 # 导体按导体数重复写（J5 电表的 SDA/SCL 同属 power.battery.meter 一个 pin_id）。
-# 取值 = 演练实例（与 profiles/default.toml [pins] 同源：R22 定案档、BOM #5 INA219@0x40）；
+# 取值 = 演练实例（与 rock3-profiles/default.toml [pins] 同源：R22 定案档、BOM #5 INA219@0x40）；
 # 阈值/额定为**声明预算位**，对账归批N2 门 c。distro 机型与 default 同板同接线，
-# 内容镜像（hardware/<形态>/wiring.toml 各自必在，装载期按形态推导定位）。
+# 内容镜像（rock3-hardware/<形态>/wiring.toml 各自必在，装载期按形态推导定位）。
 
 [[wire]]
 # batt 主干：电池 → 板上调节器（调节器不是连接器，feeds 闭包待批N2 ⑦-c，先记敞口）
@@ -41,7 +41,7 @@ gnd_common = "star-1"
 
 [[wire]]
 # J4 LED 模组：控制线 + 地（net=none：纯信号/地线组，不承载电力网络导体——
-# 负载电流在 LED 模组内，与 profiles/default.toml [pins] led 条目 rail=none 同判读）
+# 负载电流在 LED 模组内，与 rock3-profiles/default.toml [pins] led 条目 rail=none 同判读）
 connector = "J4"
 hdr_pin = [1, 2]
 signal = ["act.led.gpio", "gnd"]

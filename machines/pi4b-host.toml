@@ -2,8 +2,8 @@ kind = "rig"
 mode = "host"
 
 # RockRobot3 装机接线档：pi4b-host 机型（N44：Pi 4B 独立 host-only）。
-# 与 profiles/pi4b-host.toml 配套的最小接线面：Pi 本体电源入一条。九字段语义、
-# 校验⑦ 判据、演练实例取值说明见 hardware/default/wiring.toml 头注。
+# 与 rock3-profiles/pi4b-host.toml 配套的最小接线面：Pi 本体电源入一条。九字段语义、
+# 校验⑦ 判据、演练实例取值说明见 rock3-hardware/default/wiring.toml 头注。
 #
 # 为什么只有一条：MAX7219 是本地 SPI 模块（spidev0.0），USB 声卡是 USB 枚举设备，
 # 两者都不是可控电源线组；本档没有外部板，也没有舵机/OLED/双麦线束，故不立

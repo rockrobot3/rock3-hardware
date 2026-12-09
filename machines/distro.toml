@@ -2,10 +2,10 @@ kind = "product"
 mode = "host"
 
 # RockRobot3 装机接线档：distro 机型（与 default 同板同接线，增补轮六 §4.3）。
-# 与 hardware/default/wiring.toml 内容镜像——双轨形态（ADR-0013）各自必有一份
-# 装机档（装载期按 profiles/<形态> 推导 hardware/<形态>/wiring.toml 定位），
+# 与 rock3-hardware/default/wiring.toml 内容镜像——双轨形态（ADR-0013）各自必有一份
+# 装机档（装载期按 rock3-profiles/<形态> 推导 rock3-hardware/<形态>/wiring.toml 定位），
 # 两份各自独立演进；接线变更须同批改两份（对账归批N2 门 c）。
-# 九字段语义、校验⑦ 判据、演练实例取值说明见 hardware/default/wiring.toml 头注。
+# 九字段语义、校验⑦ 判据、演练实例取值说明见 rock3-hardware/default/wiring.toml 头注。
 
 [[wire]]
 # batt 主干：电池 → 板上调节器（feeds 闭包待批N2 ⑦-c，先记敞口）

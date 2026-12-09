@@ -1,22 +1,22 @@
-# hardware/soc/rk3566.toml —— RK3566 芯片事实登记表。
+# rock3-hardware/soc/rk3566.toml —— RK3566 芯片事实登记表。
 # RK3566 = default.toml 参考机（RK3566 桌面具身形态）的平台。
 #
-# 取值来源（批B63 逐键对账）：profiles/default.toml [[pin]]（现参考机五绑定——
+# 取值来源（批B63 逐键对账）：rock3-profiles/default.toml [[pin]]（现参考机五绑定——
 # R22 定案档 pwm0=GPIO12、R8 预算表 GPIO4/17 软件路、接线 3 i2c1、BOM #5
-# INA219@0x40、批N3 件六接线 4 spidev0）与 contracts/capability/roles.toml 的派生规则。
+# INA219@0x40、批N3 件六接线 4 spidev0）与 rock3-contracts/capability/roles.toml 的派生规则。
 # **仓内无芯片级实录的键（每控制器通道数、input-only / 开漏约束、片上 ADC
 # 通道集）显式标「待器件」**，不以数据手册记忆冒充已核事实。
 schema_version = 1
 platform = "rk3566"
 
 # 无冲突矩阵：现役五绑定落在 pwmchip0/ch0、gpiochip0 线 4 与 17、i2c1、spidev0
-# 片选 0——按 profiles/default.toml [[pin]] 逐条比对无交叠，故空集。
+# 片选 0——按 rock3-profiles/default.toml [[pin]] 逐条比对无交叠，故空集。
 # §4.6 裁定②：空数组必须显式写。
 # （顶层键须落在任何 [段头] 之前，否则被 TOML 归入前一段表内。）
 conflict = []
 
 [[controller]]
-# 参考机只用 ch0（profiles/default.toml [[pin]] controller="pwm0" channel=0
+# 参考机只用 ch0（rock3-profiles/default.toml [[pin]] controller="pwm0" channel=0
 # → physical GPIO12）。**每控制器通道上界待芯片手册核对后回填**：表值 1 是
 # "本表在册的最小可用通道数"，不是已核数据手册上界。
 name = "pwm0"
@@ -24,7 +24,7 @@ kind = "pwm"
 channels = 1
 
 [[controller]]
-# Linux gpiochip0（无通道维，资源是线本身）。来源：profiles/default.toml
+# Linux gpiochip0（无通道维，资源是线本身）。来源：rock3-profiles/default.toml
 # [[pin]] 两处 controller="gpiochip0"（线 4/17）+ 词形 gpiochip 派生规则。
 # **仓内无 gpiochip 节点实机实录，待器件核对。**
 name = "gpiochip0"
@@ -32,14 +32,14 @@ kind = "gpio"
 channels = 0
 
 [[controller]]
-# I2C1（profiles/default.toml 接线 3：BOM #5 INA219@0x40 挂 i2c1；同址
+# I2C1（rock3-profiles/default.toml 接线 3：BOM #5 INA219@0x40 挂 i2c1；同址
 # (i2c1, 0x40) 共址为校验③-c 正例形状）。
 name = "i2c1"
 kind = "i2c"
 channels = 0
 
 [[controller]]
-# SPI0：profiles/default.toml [[pin]] ui.face.spi 填 controller="spidev0"、
+# SPI0：rock3-profiles/default.toml [[pin]] ui.face.spi 填 controller="spidev0"、
 # channel=0（片选 0），装载期派生 spi_device="/dev/spidev0.0"（批N3 件六接线 4，
 # 校验⑧-b 的词表读者）；链④真件档 MAX7219。channels=1 指本表在册片选数。
 name = "spidev0"
@@ -60,8 +60,8 @@ no_open_drain = []
 output_capable_pins = "complement(input_only_pins)"
 
 [construction]
-# 具名构造表：值 = rr-hal 后端构造函数名（base/runtime/platform/rr-hal/src/backend.rs
-# 在案符号，host 侧"平台侧构造路径"的真值点）。取自 profiles/default.toml
+# 具名构造表：值 = rr-hal 后端构造函数名（rock3-base/runtime/platform/rr-hal/src/backend.rs
+# 在案符号，host 侧"平台侧构造路径"的真值点）。取自 rock3-profiles/default.toml
 # [pins] 现役五绑定（R22 定案档 / 接线 3 / BOM #5 / 批N3 件六接线 4），
 # 非凭记忆编造。
 "pwm0:act.axis.pwm:pan" = "rr3_hal_servo"

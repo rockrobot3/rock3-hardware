@@ -2,11 +2,11 @@ kind = "rig"
 mode = "rtos"
 
 # RockRobot3 装机接线档：pi4b-board 机型（W4/P0-C：Mac 宿主 × Pi 4B 当板）。
-# 装载期按 profiles/<形态> 推导本档定位（与 default/distro 同一条布局纪律）；
-# 九字段语义、校验⑦ 判据见 hardware/default/wiring.toml 头注。
+# 装载期按 rock3-profiles/<形态> 推导本档定位（与 default/distro 同一条布局纪律）；
+# 九字段语义、校验⑦ 判据见 rock3-hardware/default/wiring.toml 头注。
 #
 # 本档只记板侧双轴舵机与 5V 供电主干：OLED/ADS1115 是板侧程序直驱的 I2C
-# 末梢（0x3C / 0x48），其总线引脚已在 profiles/pi4b-board.toml [hardware]
+# 末梢（0x3C / 0x48），其总线引脚已在 rock3-profiles/pi4b-board.toml [hardware]
 # 登记，不在这里造宿主侧 pin_id。舵机电源 = 独立 5V/3A UBEC（禁接 Pi 5V，
 # UBEC/Pi/舵机单点共地），故 J-UBEC 与两条舵机线的 net 都挂 rail5v。
 

@@ -1,6 +1,6 @@
-# hardware/soc/esp32.toml —— ESP32 芯片事实登记表（增补轮六 §4.6，基-22）。
+# rock3-hardware/soc/esp32.toml —— ESP32 芯片事实登记表（增补轮六 §4.6，基-22）。
 # 芯片事实（不是底板走线、不是器件型号——后者住 devices.toml，供给住 profiles
-# [supplies]；三份数据三个主人，不许并表）。取值来源 = tools/esp32-periph-base/
+# [supplies]；三份数据三个主人，不许并表）。取值来源 = rock3-tools/esp32-periph-base/
 # src/board.rs 引脚真值段与 ESP32 数据手册在案事实（施工图 Task 3"不许编"纪律；
 # 与施工图示例的差异逐条写在行注与 commit body）。
 #
@@ -64,7 +64,7 @@ channels = 0
 # 故音频面的事实真值点维持在 pins_classic.rs + 词形段之外的具名构造面，
 # 本表如实不抄第二份；待 I2S 成为可分配角色（如多路音频/编解码器选型）
 # 时，按契约级流程扩 kind 词域 + 落 [[controller]] 与 [[conflict]] 再进本表。
-# 审计存照：docs/process/dev/0.0.8/静态生产审计/0.0.8版本静态生产审计-第七轮-P1落地.md 件一。
+# 审计存照：rock3-docs/process/dev/0.0.8/静态生产审计/0.0.8版本静态生产审计-第七轮-P1落地.md 件一。
 
 [capabilities]
 # ADC1 六个出脚（同 [[controller]] adc1 的通道集——两处是"脚集/控制器"两个视图，
@@ -95,7 +95,7 @@ why = "UART2 TX/RX 用 GPIO18/19（批D② 921600 迁定）；GPIO19 与点阵 V
 [construction]
 # 具名构造表：键 = (controller, role, instance) 三元串（⑧-a 定形；非 per_instance
 # 角色第三段留空）。值 = 板侧具名构造路径（esp-idf-hal 具名类型，**不可生成**，
-# §4.5 生成物表第 3 行）。role 段只收 contracts/capability/roles.toml 在册角色（门 a 对账）。
+# §4.5 生成物表第 3 行）。role 段只收 rock3-contracts/capability/roles.toml 在册角色（门 a 对账）。
 # 板侧现役构造两处（board.rs 引脚真值段：LEDC GPIO32 pan / GPIO33 tilt）：
 # esp32-mini.toml [pins] 现只绑 pan——构造表按**芯片事实**收全，⑧ 对账的过滤语义
 # （"构造无绑定是否红"按启用格/绑定集裁剪）归装载门（n1-9）裁定，本表不预裁。
