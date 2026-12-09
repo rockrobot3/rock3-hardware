@@ -1,0 +1,31 @@
+# 板卡事实：Raspberry Pi 4B（pi4b-* 五个机型共用同一块板）。
+# 连接器位号由各机型接线档的 connector 机械汇总；电源树按 net 来源记。
+# MAX7219 是本地 SPI 模块（spidev0.0）、USB 声卡与麦阵列是 USB 枚举设备，
+# 都不是可控电源线组，故不立连接器条目。
+schema = 1
+name = "raspberry-pi-4b"
+soc = "raspberry-pi-4"
+
+[[connector]]
+id = "J0"
+role = "power-in"
+
+[[connector]]
+id = "J-PWR"
+role = "power-in"
+
+[[connector]]
+id = "J-UBEC"
+role = "servo-power"
+
+[[connector]]
+id = "J-PAN"
+role = "servo"
+
+[[connector]]
+id = "J-TILT"
+role = "servo"
+
+[[rail]]
+name = "rail5v"
+source = "官方 5V/3A USB-C 适配器（J0 / J-PWR）；舵机侧独立 5V/3A UBEC（J-UBEC），单点共地"

@@ -1,5 +1,7 @@
 kind = "reference"
 mode = "host"
+board = "rk3566-zero3"
+harness = "default-wiring"
 
 # RockRobot3 装机接线档：default 机型（RK3566 参考机，增补轮六 §4.3 新立）。
 # 机器可查、人照它插线：面板出图、出厂自检逐条点名、rated_a 与件 demands.peak_ma

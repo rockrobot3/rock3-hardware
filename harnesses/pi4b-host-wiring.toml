@@ -1,0 +1,20 @@
+# 线束事实：pi4b-host 机型的物理线束（九字段同 machines/pi4b-host.toml）。
+# 迁移窗口：machines/pi4b-host.toml 仍保留同一组 [[wire]] 供 rrd 装载；
+# 装载侧引用化批次完成后，本文件是唯一事实源，机型档只留 harness = "pi4b-host-wiring"。
+# 九字段语义与校验⑦ 判据见 machines/default.toml 头注。
+
+harness = "pi4b-host-wiring"
+board = "raspberry-pi-4b"
+
+[[wire]]
+# J0 电源入：官方 5V/3A USB-C 适配器 → Pi 5V 轨（本档唯一下游线组；
+# 3A 主干 ≥ Pi 4B + USB 声卡峰值，⑦-c 的额定加总判据归批N2 消费）
+connector = "J0"
+hdr_pin = [1, 2]
+signal = ["vcc", "gnd"]
+net = "rail5v"
+feeds = []
+mate = "none"
+keyed = true
+rated_a = 3.0
+gnd_common = "star-1"

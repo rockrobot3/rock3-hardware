@@ -1,0 +1,17 @@
+# 板卡事实：ESP32 微型板（esp32-mini 机型，F-B 桥接微型形态）。
+# 最小接线面：电源入一条 + pan 舵机一条。
+schema = 1
+name = "esp32-mini"
+soc = "esp32"
+
+[[connector]]
+id = "J0"
+role = "power-in"
+
+[[connector]]
+id = "J1"
+role = "servo"
+
+[[rail]]
+name = "rail5v"
+source = "USB / 外部 5V 输入（J0）"

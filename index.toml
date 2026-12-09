@@ -1,61 +1,175 @@
 # hardware 域索引（ADR-0033）：rock3-hardware/ 固定六域 —— soc / boards / components /
 # interconnects / harnesses / machines，每域只回答一个问题；本索引是唯一登记处。
-# soc/boards/components/interconnects/harnesses 的事实表随后续批次落位，本批只登记
-# machines 域（每机一份、扁平 <machine>.toml，文件头以 kind / mode 两键定形）。
-# 没有索引条目的文件不生效。
+# 每域条目须给 name 与 file；没有索引条目的文件不生效。
+# machines 行额外给 board / harness 外键，装载侧引用化后按外键取事实。
+# soc/boards/components/interconnects/harnesses 的事实表已落位；迁移窗口内
+# machines/<machine>.toml 与 harnesses/<machine>-wiring.toml 保留同一组 [[wire]]
+# （rrd 仍读机型档），引用化批次完成后机型档只留 board / harness 外键。
 
 schema = 1
+
+[[soc]]
+name = "esp32"
+file = "soc/esp32.toml"
+
+[[soc]]
+name = "esp32s3"
+file = "soc/esp32s3.toml"
+
+[[soc]]
+name = "raspberry-pi-4"
+file = "soc/raspberry-pi-4.toml"
+
+[[soc]]
+name = "rk3566"
+file = "soc/rk3566.toml"
+
+[[board]]
+name = "rk3566-zero3"
+soc = "rk3566"
+file = "boards/rk3566-zero3.toml"
+
+[[board]]
+name = "raspberry-pi-4b"
+soc = "raspberry-pi-4"
+file = "boards/raspberry-pi-4b.toml"
+
+[[board]]
+name = "esp32s3-mini"
+soc = "esp32s3"
+file = "boards/esp32s3-mini.toml"
+
+[[board]]
+name = "esp32-mini"
+soc = "esp32"
+file = "boards/esp32-mini.toml"
+
+[[component]]
+name = "rk3566-zero3-J5"
+board = "rk3566-zero3"
+file = "components/rk3566-zero3-J5.toml"
+
+[[interconnect]]
+name = "pi4b-esp32-classic-usb"
+file = "interconnects/pi4b-esp32-classic-usb.toml"
+
+[[interconnect]]
+name = "pi4b-esp32s3-uart"
+file = "interconnects/pi4b-esp32s3-uart.toml"
+
+[[harness]]
+name = "default-wiring"
+machine = "default"
+file = "harnesses/default-wiring.toml"
+
+[[harness]]
+name = "distro-wiring"
+machine = "distro"
+file = "harnesses/distro-wiring.toml"
+
+[[harness]]
+name = "pi4b-solo-wiring"
+machine = "pi4b-solo"
+file = "harnesses/pi4b-solo-wiring.toml"
+
+[[harness]]
+name = "pi4b-board-wiring"
+machine = "pi4b-board"
+file = "harnesses/pi4b-board-wiring.toml"
+
+[[harness]]
+name = "pi4b-host-wiring"
+machine = "pi4b-host"
+file = "harnesses/pi4b-host-wiring.toml"
+
+[[harness]]
+name = "pi4b-host-esp32-classic-wiring"
+machine = "pi4b-host-esp32-classic"
+file = "harnesses/pi4b-host-esp32-classic-wiring.toml"
+
+[[harness]]
+name = "pi4b-host-esp32s3-wiring"
+machine = "pi4b-host-esp32s3"
+file = "harnesses/pi4b-host-esp32s3-wiring.toml"
+
+[[harness]]
+name = "esp32s3-mini-wiring"
+machine = "esp32s3-mini"
+file = "harnesses/esp32s3-mini-wiring.toml"
+
+[[harness]]
+name = "esp32-mini-wiring"
+machine = "esp32-mini"
+file = "harnesses/esp32-mini-wiring.toml"
 
 [[machine]]
 name = "default"
 kind = "reference"
 mode = "host"
+board = "rk3566-zero3"
+harness = "default-wiring"
 file = "machines/default.toml"
 
 [[machine]]
 name = "distro"
 kind = "product"
 mode = "host"
+board = "rk3566-zero3"
+harness = "distro-wiring"
 file = "machines/distro.toml"
 
 [[machine]]
 name = "pi4b-solo"
 kind = "product"
 mode = "host"
+board = "raspberry-pi-4b"
+harness = "pi4b-solo-wiring"
 file = "machines/pi4b-solo.toml"
 
 [[machine]]
 name = "esp32s3-mini"
 kind = "product"
 mode = "rtos"
+board = "esp32s3-mini"
+harness = "esp32s3-mini-wiring"
 file = "machines/esp32s3-mini.toml"
 
 [[machine]]
 name = "pi4b-host"
 kind = "rig"
 mode = "host"
+board = "raspberry-pi-4b"
+harness = "pi4b-host-wiring"
 file = "machines/pi4b-host.toml"
 
 [[machine]]
 name = "pi4b-board"
 kind = "rig"
 mode = "rtos"
+board = "raspberry-pi-4b"
+harness = "pi4b-board-wiring"
 file = "machines/pi4b-board.toml"
 
 [[machine]]
 name = "pi4b-host-esp32-classic"
 kind = "rig"
 mode = "host"
+board = "raspberry-pi-4b"
+harness = "pi4b-host-esp32-classic-wiring"
 file = "machines/pi4b-host-esp32-classic.toml"
 
 [[machine]]
 name = "pi4b-host-esp32s3"
 kind = "rig"
 mode = "host"
+board = "raspberry-pi-4b"
+harness = "pi4b-host-esp32s3-wiring"
 file = "machines/pi4b-host-esp32s3.toml"
 
 [[machine]]
 name = "esp32-mini"
 kind = "devkit"
 mode = "rtos"
+board = "esp32-mini"
+harness = "esp32-mini-wiring"
 file = "machines/esp32-mini.toml"

@@ -1,0 +1,38 @@
+# 板卡事实：RK3566 参考板（default / distro 机型共用同一块板）。
+# 连接器位号由机型接线档的 connector 机械汇总；电源树按 net 来源记。
+# 引脚级真值在装配单 [pins]，本文件不重复；线序与九字段在 harnesses/。
+schema = 1
+name = "rk3566-zero3"
+soc = "rk3566"
+
+[[connector]]
+id = "J-PWR"
+role = "power-in"
+
+[[connector]]
+id = "J3"
+role = "servo"
+
+[[connector]]
+id = "J4"
+role = "led"
+
+[[connector]]
+id = "J5"
+role = "meter"
+
+[[connector]]
+id = "J6"
+role = "relay"
+
+[[rail]]
+name = "batt"
+source = "电池输入（J-PWR → 板载调节器）"
+
+[[rail]]
+name = "rail5v"
+source = "板载调节器"
+
+[[rail]]
+name = "rail3v3"
+source = "板载调节器"

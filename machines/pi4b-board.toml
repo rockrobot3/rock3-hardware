@@ -1,9 +1,11 @@
 kind = "rig"
 mode = "rtos"
+board = "raspberry-pi-4b"
+harness = "pi4b-board-wiring"
 
 # RockRobot3 装机接线档：pi4b-board 机型（W4/P0-C：Mac 宿主 × Pi 4B 当板）。
 # 装载期按 rock3-profiles/<形态> 推导本档定位（与 default/distro 同一条布局纪律）；
-# 九字段语义、校验⑦ 判据见 rock3-hardware/default/wiring.toml 头注。
+# 九字段语义、校验⑦ 判据见 rock3-hardware/machines/default.toml 头注。
 #
 # 本档只记板侧双轴舵机与 5V 供电主干：OLED/ADS1115 是板侧程序直驱的 I2C
 # 末梢（0x3C / 0x48），其总线引脚已在 rock3-profiles/pi4b-board.toml [hardware]

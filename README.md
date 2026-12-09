@@ -5,17 +5,27 @@
 
 | 域 | 回答的问题 | 命名 |
 |---|---|---|
-| `soc/` | 这颗 SoC / 模组有哪些能力与约束 | `<vendor>-<soc>.toml` |
+| `soc/` | 这颗 SoC / 模组有哪些能力与约束 | `<platform>.toml`（platform 即 rr-registry 读取键） |
 | `boards/` | 这块板有哪些板载件、连接器与电源树 | `<board>.toml` |
 | `components/` | 这块板上装了哪些器件实例、如何选型与替代 | `<board>-<refdes>.toml` |
 | `interconnects/` | 片间 / 板间链路如何连、地址与电平如何分配 | `<link-id>.toml` |
 | `harnesses/` | 线束、连接器 pinout 与线序 | `<harness-id>.toml` |
 | `machines/` | 一台整机由哪些 SoC / 板 / 器件 / 链路 / 线束组成 | `<machine>.toml` |
 
-本批只落位 `machines/`；其余五域的事实表随后续批次迁入。装载期按装配单推导定位
-（`<root>/hardware/machines/<machine>.toml`），与装配单同时校验，对不上即拒启动。
-字段语义与九项判据见 [`machines/default.toml`](machines/default.toml) 头注——那份是
-格式的唯一说明处。
+六域事实表均已落位，全部登录 `index.toml`（每域条目须给 `name` 与 `file`）：
+
+- `soc/`：四颗平台的供电、引脚与外设约束（`esp32`、`esp32s3`、`raspberry-pi-4`、`rk3566`）。
+- `boards/`：四块物理板的 SoC 引用、连接器位号与电源树（`rk3566-zero3`、`raspberry-pi-4b`、
+  `esp32s3-mini`、`esp32-mini`）。
+- `components/`：板上器件实例（当前 `rk3566-zero3-J5` = INA219@0x40）。
+- `interconnects/`：板间链路（Pi↔ESP32 classic 的 USB/FT232、Pi↔ESP32-S3 的三线 UART）。
+- `harnesses/`：每机一份物理线束（九字段同机型档），是迁移后的线束事实源。
+
+**迁移窗口**：`machines/<machine>.toml` 仍保留同一组 `[[wire]]` 供 rrd 装载（ADR-0033 允许
+的两套路径），机型档另以 `board` / `harness` 外键指向本域事实；装载侧引用化批次完成后，
+机型档只留外键。装载期按装配单推导定位（`<root>/hardware/machines/<machine>.toml`），与
+装配单同时校验，对不上即拒启动。字段语义与九项判据见 [`machines/default.toml`](machines/default.toml)
+头注——那份是格式的唯一说明处。
 
 ## machines
 

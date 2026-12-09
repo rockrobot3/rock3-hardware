@@ -1,0 +1,22 @@
+# 板卡事实：ESP32-S3 N16R8 微型板（esp32s3-mini 机型）。
+# 舵机/OLED/双麦都在本板线束上；UART2 是桥链路而非电源线组。
+# 引脚真值三处同源：board/pins_s3.rs ↔ 装配单 [hardware]/[[pin]] ↔ 机型接线档 signal。
+schema = 1
+name = "esp32s3-mini"
+soc = "esp32s3"
+
+[[connector]]
+id = "J0"
+role = "power-in"
+
+[[connector]]
+id = "J1"
+role = "servo"
+
+[[connector]]
+id = "J2"
+role = "servo"
+
+[[rail]]
+name = "rail5v"
+source = "USB-C 5V/3A 输入（J0）"

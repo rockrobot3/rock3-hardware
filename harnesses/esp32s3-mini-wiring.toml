@@ -1,0 +1,44 @@
+# 线束事实：esp32s3-mini 机型的物理线束（九字段同 machines/esp32s3-mini.toml）。
+# 迁移窗口：machines/esp32s3-mini.toml 仍保留同一组 [[wire]] 供 rrd 装载；
+# 装载侧引用化批次完成后，本文件是唯一事实源，机型档只留 harness = "esp32s3-mini-wiring"。
+# 九字段语义与校验⑦ 判据见 machines/default.toml 头注。
+
+harness = "esp32s3-mini-wiring"
+board = "esp32s3-mini"
+
+[[wire]]
+# J0 电源入：USB-C 5V/3A → rail5v（本形态唯一下游线组，feeds 闭合在本档内——
+# 3A 主干 ≥ 双轴 SG90 堵转 1.4A，⑦-c 额定加总判据由装载门消费）。
+connector = "J0"
+hdr_pin = [1, 2]
+signal = ["vcc", "gnd"]
+net = "rail5v"
+feeds = ["J1", "J2"]
+mate = "none"
+keyed = true
+rated_a = 3.0
+gnd_common = "star-1"
+
+[[wire]]
+# J1 pan 舵机：SG90 三线（vcc 挂 rail5v、信号线写 pin_id、gnd 共地）。
+connector = "J1"
+hdr_pin = [1, 2, 3]
+signal = ["vcc", "act.axis.pwm.pan", "gnd"]
+net = "rail5v"
+feeds = []
+mate = "SG90-3P"
+keyed = true
+rated_a = 1.0
+gnd_common = "star-1"
+
+[[wire]]
+# J2 tilt 舵机：同 pan，信号线 GPIO5（LEDC0 通道 1）。
+connector = "J2"
+hdr_pin = [1, 2, 3]
+signal = ["vcc", "act.axis.pwm.tilt", "gnd"]
+net = "rail5v"
+feeds = []
+mate = "SG90-3P"
+keyed = true
+rated_a = 1.0
+gnd_common = "star-1"

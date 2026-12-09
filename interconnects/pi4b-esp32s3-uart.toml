@@ -1,0 +1,24 @@
+# 板间链路：Pi 4B ↔ ESP32-S3 三线 UART（pi4b-host-esp32s3 机型）。
+# 引脚真值见机型档头注：Pi GPIO14(TX)→S3 42(RX)、Pi GPIO15(RX)→S3 41(TX)、GND↔GND；
+# S3 由自身 USB 供电，链路不是可控电源线组。
+schema = 1
+name = "pi4b-esp32s3-uart"
+kind = "uart3"
+a = "raspberry-pi-4b"
+b = "esp32s3-mini"
+power = "self-usb"
+
+[[conductor]]
+a_pin = "GPIO14"
+b_pin = "42"
+role = "tx-rx"
+
+[[conductor]]
+a_pin = "GPIO15"
+b_pin = "41"
+role = "rx-tx"
+
+[[conductor]]
+a_pin = "GND"
+b_pin = "GND"
+role = "ground"

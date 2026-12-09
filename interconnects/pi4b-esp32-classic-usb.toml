@@ -1,0 +1,8 @@
+# 板间链路：Pi 4B ↔ ESP32 classic（pi4b-host-esp32-classic 机型）。
+# 一根 USB 线（FT232 数据链 + 板自供电），不是可控电源线组，故机型档不立 [[wire]]。
+schema = 1
+name = "pi4b-esp32-classic-usb"
+kind = "usb-ft232"
+a = "raspberry-pi-4b"
+b = "esp32-classic"
+power = "board-self"
