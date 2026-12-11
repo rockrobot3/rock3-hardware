@@ -59,8 +59,10 @@ no_open_drain = []
 output_capable_pins = "complement(input_only_pins)"
 
 [construction]
-# **显式空表（裁定①：无绑定形态）**——仓内尚无 K1 装配单与绑定；演练装配单
-# 落册时按 rr-hal 后端在案符号（backend.rs 真值点）逐条补。
+# **显式空表（裁定①：无绑定形态）**——演练装配单（rock3-profiles/reference/
+# spacemit-k1.toml，批919）只走软件面（cognition 四格，无 [[pin]] 末梢），无构造
+# 消费者；引脚绑定面随真板实录落册时按 rr-hal 后端在案符号（backend.rs 真值点）
+# 逐条补。
 
 [controller_wordform]
 # host 词形派生表（实-6 (a)）：Linux 词形与 RK3566 同构（主线 Linux SBC 同一

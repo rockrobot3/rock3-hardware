@@ -1,0 +1,20 @@
+# 线束事实：spacemit-k1 机型的物理线束（九字段同 machines/spacemit-k1.toml）。
+# **状态：演练实例**——九字段语义与校验⑦ 判据见 machines/spacemit-k1.toml 头注；
+# 迁移窗口：machines/spacemit-k1.toml 仍保留同一组 [[wire]] 供 rrd 装载；
+# 装载侧引用化批次完成后，本文件是唯一事实源，机型档只留 harness = "spacemit-k1-wiring"。
+
+harness = "spacemit-k1-wiring"
+board = "spacemit-k1"
+
+[[wire]]
+# J0 电源入：外部直流 → 板 5V 轨（位号/额定声明预算位，实录待真板——判读
+# 与 machines/spacemit-k1.toml 同源同值）
+connector = "J0"
+hdr_pin = [1, 2]
+signal = ["vcc", "gnd"]
+net = "rail5v"
+feeds = []
+mate = "none"
+keyed = true
+rated_a = 3.0
+gnd_common = "star-1"
