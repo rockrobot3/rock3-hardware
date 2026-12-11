@@ -1,0 +1,72 @@
+# rock3-hardware/soc/spacemit-k1.toml —— 进迭时空 SpacemiT K1 芯片事实登记表。
+# K1 = rock3-base/os/distro/boards/spacemit-k1-k3.md 平台册的目标芯片（riscv64gc）。
+#
+# **状态：演练实例（接入第 0 步，平台册 §1 裁定"到货前就要补"）**。CI 已实锤的
+# 只有交叉面：platforms 的 cross riscv64gc-unknown-linux-gnu 腿（七件产物 + ELF
+# 架构断言 + QEMU 冒烟）——芯片外设面（通道上界 / ADC 脚集 / input-only /
+# 开漏约束）**无真板实录，全部待器件**，不以数据手册记忆冒充已核事实。
+#
+# 取值口径（与 rk3566.toml 同形）：K1 跑主线 Linux，sysfs 词形（pwmchip /
+# gpiochip / i2c-N / spidev-N）与 RK3566 同构——词形登记有 Linux 语义背书；
+# 每控制器 channels 按"本表在册的最小可用通道数"口径写 1（不是已核手册上界），
+# 真板到货后按绑定实录回填。**[construction] 显式空表**（裁定①：无绑定形态）——
+# 仓内尚无 K1 装配单，绑定面随演练装配单（批919 后续）落册再补。
+schema_version = 1
+platform = "spacemit-k1"
+
+# 无冲突矩阵：仓内尚无 K1 绑定（无装配单），无交叠可言——§4.6 裁定②：空数组
+# 必须显式写。真板绑定落册时逐条比对后回填。
+conflict = []
+
+[[controller]]
+# Linux pwmchip0：**演练实例**——K1 外设控制器在 Linux pwm 字系统下的词形
+# （与 RK3566 同构）；channels=1 是"本表在册的最小可用通道数"，不是已核的
+# 通道上界（待真板核对后回填）。
+name = "pwm0"
+kind = "pwm"
+channels = 1
+
+[[controller]]
+# Linux gpiochip0：**演练实例**——词形同构来源同上；channels=0 指"无线维资源，
+# 资源是线本身"（与 rk3566 同口径），gpiochip 节点实机编号待真板核对。
+name = "gpiochip0"
+kind = "gpio"
+channels = 0
+
+[[controller]]
+# Linux i2c 总线：**演练实例**——词形 i2c-<N>（host 词形 i2c_bus）；总线实机
+# 编号与在册挂载器件待真板核对。
+name = "i2c1"
+kind = "i2c"
+channels = 0
+
+[[controller]]
+# Linux spidev：**演练实例**——词形 spidev-<N>.<CS>（host 词形 spi_device）；
+# 片选数与总线实机编号待真板核对。
+name = "spidev0"
+kind = "spi"
+channels = 1
+
+[capabilities]
+# 片上 ADC 通道集：**未登记（待器件核对）**——仓内无 K1 绑定，无消费者，
+# 本表不写未核的通道映射；空 = 未声明，不等于"芯片无 ADC"。
+adc_pins = []
+# input-only 脚集：无实机证据，按空集登记——空 = 未声明该约束；待器件核对。
+input_only_pins = []
+# no_open_drain：无实机证据（驱动能力/开漏约束未逐脚核过），显式空。
+no_open_drain = []
+# 取值规则集不写枚举（§4.6）；platform.rs 只认在册规则名。
+output_capable_pins = "complement(input_only_pins)"
+
+[construction]
+# **显式空表（裁定①：无绑定形态）**——仓内尚无 K1 装配单与绑定；演练装配单
+# 落册时按 rr-hal 后端在案符号（backend.rs 真值点）逐条补。
+
+[controller_wordform]
+# host 词形派生表（实-6 (a)）：Linux 词形与 RK3566 同构（主线 Linux SBC 同一
+# sysfs 面），键值对拍上方 [[controller]] 在册名；真板到货若词形有异，随实录
+# 同批修订。
+pwm_chip = "pwm"
+gpio_chip = "gpiochip"
+i2c_bus = "i2c"
+spi_device = "spidev"
