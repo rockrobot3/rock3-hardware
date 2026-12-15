@@ -1,6 +1,7 @@
 # hardware 域索引（ADR-0033）：rock3-hardware/ 固定六域 —— soc / boards / components /
 # interconnects / harnesses / machines，每域只回答一个问题；本索引是唯一登记处。
-# 每域条目须给 name 与 file；没有索引条目的文件不生效。
+# 每域条目须给 name 与 file；没有索引条目的文件不生效（machines/axis/ 行程档案
+# 以 [[axis]] 登记，machine 外键指所属机型）。
 # machines 行额外给 board / harness 外键，装载侧引用化后按外键取事实。
 # soc/boards/components/interconnects/harnesses 的事实表已落位；迁移窗口内
 # machines/<machine>.toml 与 harnesses/<machine>-wiring.toml 保留同一组 [[wire]]
@@ -195,3 +196,32 @@ mode = "host"
 board = "spacemit-k1"
 harness = "spacemit-k1-wiring"
 file = "machines/spacemit-k1.toml"
+
+# 行程档案（ADR-0033 裁定 4）：machines/axis/ 下的轴行程不是机型目录，但也受
+# 裁定 1 封闭性约束——没有索引条目的文件不生效。machine 外键指向所属机型，
+# name = "<machine>-<axis>" 与文件名一一对应（⑨-d 生成器与装载门按此读）。
+
+[[axis]]
+name = "esp32-mini-pan"
+machine = "esp32-mini"
+file = "machines/axis/esp32-mini-pan.toml"
+
+[[axis]]
+name = "esp32-mini-tilt"
+machine = "esp32-mini"
+file = "machines/axis/esp32-mini-tilt.toml"
+
+[[axis]]
+name = "esp32s3-mini-pan"
+machine = "esp32s3-mini"
+file = "machines/axis/esp32s3-mini-pan.toml"
+
+[[axis]]
+name = "esp32s3-mini-tilt"
+machine = "esp32s3-mini"
+file = "machines/axis/esp32s3-mini-tilt.toml"
+
+[[axis]]
+name = "pi4b-solo-pan"
+machine = "pi4b-solo"
+file = "machines/axis/pi4b-solo-pan.toml"
