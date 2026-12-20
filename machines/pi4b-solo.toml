@@ -4,7 +4,7 @@ board = "raspberry-pi-4b"
 harness = "pi4b-solo-wiring"
 
 # RockRobot3 装机接线档：pi4b-solo 机型（W5-1：Pi 4B 单板全链）。
-# 装载期按 rock3-profiles/<形态> 推导本档定位；九字段语义、校验⑦ 判据见
+# 装载期按档位 machine 字段落到本档（rock3-hardware/machines/<形态>.toml）；九字段语义、校验⑦ 判据见
 # rock3-hardware/machines/default.toml 头注。
 #
 # 本档记 Pi 本体供电、舵机独立 5V 主干与 pan 舵机线：Pi 由官方 5V/3A USB-C

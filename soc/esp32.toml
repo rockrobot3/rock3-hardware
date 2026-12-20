@@ -1,6 +1,6 @@
 # rock3-hardware/soc/esp32.toml —— ESP32 芯片事实登记表（增补轮六 §4.6，基-22）。
 # 芯片事实（不是底板走线、不是器件型号——后者住 devices.toml，供给住 profiles
-# [supplies]；三份数据三个主人，不许并表）。取值来源 = rock3-tools/esp32-periph-base/
+# [supplies]；三份数据三个主人，不许并表）。取值来源 = rock3-tools/firmware/esp32-periph-base/
 # src/board.rs 引脚真值段与 ESP32 数据手册在案事实（施工图 Task 3"不许编"纪律；
 # 与施工图示例的差异逐条写在行注与 commit body）。
 #

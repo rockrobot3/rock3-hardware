@@ -1,5 +1,5 @@
 # 器件实例：RK3566 参考板 J5 的 INA219 电流/电压表模块。
-# 取值同源：rock3-profiles/default.toml [pins]（R22 定案档、BOM #5 INA219@0x40）。
+# 取值同源：rock3-profiles/reference/default.toml [pins]（R22 定案档、BOM #5 INA219@0x40）。
 schema = 1
 name = "rk3566-zero3-J5"
 board = "rk3566-zero3"

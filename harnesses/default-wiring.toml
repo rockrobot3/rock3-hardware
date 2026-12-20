@@ -32,7 +32,7 @@ gnd_common = "star-1"
 
 [[wire]]
 # J4 LED 模组：控制线 + 地（net=none：纯信号/地线组，不承载电力网络导体——
-# 负载电流在 LED 模组内，与 rock3-profiles/default.toml [pins] led 条目 rail=none 同判读）
+# 负载电流在 LED 模组内，与 rock3-profiles/reference/default.toml [pins] led 条目 rail=none 同判读）
 connector = "J4"
 hdr_pin = [1, 2]
 signal = ["act.led.gpio", "gnd"]
