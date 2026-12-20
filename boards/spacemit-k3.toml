@@ -1,0 +1,17 @@
+# 板卡事实：进迭时空 K3 平台演练板位（板卡型号未定，以平台名登记）。
+# **状态：骨架/演练实例**——K3 真板型号与厂商未选（平台册 spacemit-k1-k3.md
+# K3 分节），本档不冒充板卡型号：以平台名 spacemit-k3 登记演练位，真板到货后按
+# 实录改名/回填连接器位号与轨源。
+# 连接器位号由机型接线档的 connector 机械汇总；电源树按 net 来源记。
+# 引脚级真值在装配单 [pins]，本文件不重复；线序与九字段在 harnesses/。
+schema = 1
+name = "spacemit-k3"
+soc = "spacemit-k3"
+
+[[connector]]
+id = "J0"
+role = "power-in"
+
+[[rail]]
+name = "rail5v"
+source = "外部直流输入（输入形态未定：USB-C / DC 均可能，演练位）"

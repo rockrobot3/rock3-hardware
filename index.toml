@@ -29,6 +29,10 @@ file = "soc/rk3566.toml"
 name = "spacemit-k1"
 file = "soc/spacemit-k1.toml"
 
+[[soc]]
+name = "spacemit-k3"
+file = "soc/spacemit-k3.toml"
+
 [[board]]
 name = "rk3566-zero3"
 soc = "rk3566"
@@ -53,6 +57,11 @@ file = "boards/esp32-mini.toml"
 name = "spacemit-k1"
 soc = "spacemit-k1"
 file = "boards/spacemit-k1.toml"
+
+[[board]]
+name = "spacemit-k3"
+soc = "spacemit-k3"
+file = "boards/spacemit-k3.toml"
 
 [[component]]
 name = "rk3566-zero3-J5"
@@ -116,6 +125,11 @@ file = "harnesses/esp32-mini-wiring.toml"
 name = "spacemit-k1-wiring"
 machine = "spacemit-k1"
 file = "harnesses/spacemit-k1-wiring.toml"
+
+[[harness]]
+name = "spacemit-k3-wiring"
+machine = "spacemit-k3"
+file = "harnesses/spacemit-k3-wiring.toml"
 
 [[machine]]
 name = "default"
@@ -196,6 +210,14 @@ mode = "host"
 board = "spacemit-k1"
 harness = "spacemit-k1-wiring"
 file = "machines/spacemit-k1.toml"
+
+[[machine]]
+name = "spacemit-k3"
+kind = "reference"
+mode = "host"
+board = "spacemit-k3"
+harness = "spacemit-k3-wiring"
+file = "machines/spacemit-k3.toml"
 
 # 行程档案（ADR-0033 裁定 4）：machines/axis/ 下的轴行程不是机型目录，但也受
 # 裁定 1 封闭性约束——没有索引条目的文件不生效。machine 外键指向所属机型，

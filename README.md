@@ -14,13 +14,17 @@
 
 六域事实表均已落位，全部登录 `index.toml`（每域条目须给 `name` 与 `file`）：
 
-- `soc/`：五颗平台的供电、引脚与外设约束（`esp32`、`esp32s3`、`raspberry-pi-4`、`rk3566`、
-  `spacemit-k1`）。
-- `boards/`：五块物理板的 SoC 引用、连接器位号与电源树（`rk3566-zero3`、`raspberry-pi-4b`、
-  `esp32s3-mini`、`esp32-mini`、`spacemit-k1`）。
+- `soc/`：六颗平台的供电、引脚与外设约束（`esp32`、`esp32s3`、`raspberry-pi-4`、`rk3566`、
+  `spacemit-k1`、`spacemit-k3`）。
+- `boards/`：六块物理板的 SoC 引用、连接器位号与电源树（`rk3566-zero3`、`raspberry-pi-4b`、
+  `esp32s3-mini`、`esp32-mini`、`spacemit-k1`、`spacemit-k3`）。
 - `components/`：板上器件实例（当前 `rk3566-zero3-J5` = INA219@0x40）。
 - `interconnects/`：板间链路（Pi↔ESP32 classic 的 USB/FT232、Pi↔ESP32-S3 的三线 UART）。
 - `harnesses/`：每机一份物理线束（九字段同机型档），是迁移后的线束事实源。
+
+**未在册/评估中**（不新增 `soc` 表，待评估立项）：ESP32 系列扩展（C3/C6/S2 等）
+与树莓派同族（Pi 5 等）当前均未在册；Pi 5 与 Pi 4B 同属树莓派 64-bit 族但 SoC/平台
+不同，不能沿用 `raspberry-pi-4` 表冒称覆盖，评估通过后另立表/档。
 
 **迁移窗口**：`machines/<machine>.toml` 仍保留同一组 `[[wire]]` 供 rrd 装载（ADR-0033 允许
 的两套路径），机型档另以 `board` / `harness` 外键指向本域事实；装载侧引用化批次完成后，
@@ -33,12 +37,13 @@
 `machines/` 扁平、不建机型子目录：每台机器一份 `<machine>.toml`，文件头两键
 `kind`（`reference | product | rig | devkit`）与 `mode`（`host | rtos | bare`）。
 接线 `[[wire]]` 记录就在该文件内，九字段语义不变（⑦ 判据仍由装载门读）。
-当前共 **10 份**机型档：
+当前共 **11 份**机型档：
 
 | 文件 | kind | mode |
 |---|---|---|
 | `machines/default.toml` | `reference` | `host` |
 | `machines/spacemit-k1.toml` | `reference` | `host` |
+| `machines/spacemit-k3.toml` | `reference` | `host` |
 | `machines/distro.toml` | `product` | `host` |
 | `machines/pi4b-solo.toml` | `product` | `host` |
 | `machines/esp32s3-mini.toml` | `product` | `rtos` |

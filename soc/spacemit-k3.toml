@@ -1,0 +1,78 @@
+# rock3-hardware/soc/spacemit-k3.toml —— 进迭时空 SpacemiT K3 芯片事实登记表。
+# K3 = rock3-base/os/distro/boards/spacemit-k1-k3.md 平台册的 K3 分节目标芯片。
+#
+# **状态：骨架/演练实例（真板未到）**。公开资料已证实并注来源的芯片级事实：
+# - K3 brief（cdn-resource.spacemit.com/file/chip/K3/K3_brief_en.pdf）：
+#   RVA23，8×X100 + 8×A100，60 TOPS；
+# - Bianbu 3.x（bianbu.spacemit.com）：内核 6.6 LTS / U-Boot 2022.10 / OpenSBI 1.3；
+# - Buildroot SDK（gitee.com/spacemit-buildroot；manifest `k3-br-v1.0.y`）：
+#   K3 Buildroot V1.0.2；
+# - SpacemiT 工具链文档（archive.spacemit.com/toolchain/）：
+#   `spacemit-toolchain-linux-glibc-x86_64-v1.0.0.tar.xz`。
+# **外设面（控制器实机编号、通道上界、ADC 脚集、input-only、开漏约束）无真板
+# 实录且公开手册未给出可核对键值，全部标「待器件」**，不以数据手册记忆冒充已核
+# 事实。词形口径与 spacemit-k1.toml/rk3566.toml 同构：K3 跑主线 Linux，sysfs
+# 词形（pwmchip / gpiochip / i2c-N / spidev-N）有 Linux 语义背书；每控制器
+# channels 按"本表在册的最小可用通道数"写 1（不是已核手册上界），真板到货后按
+# 绑定实录回填。**[construction] 显式空表**（裁定①：无绑定形态）。
+schema_version = 1
+platform = "spacemit-k3"
+
+# 无冲突矩阵：仓内尚无 K3 绑定（无装配单 [[pin]] 末梢），无交叠可言——
+# §4.6 裁定②：空数组必须显式写。真板绑定落册时逐条比对后回填。
+conflict = []
+
+[[controller]]
+# Linux pwmchip0：**演练实例（待器件）**——K3 外设控制器在 Linux pwm 字系统下
+# 的词形（与 K1/RK3566 同构）；channels=1 是"本表在册的最小可用通道数"，不是
+# 已核的通道上界（待真板核对后回填）。
+name = "pwm0"
+kind = "pwm"
+channels = 1
+
+[[controller]]
+# Linux gpiochip0：**演练实例（待器件）**——词形同构来源同上；channels=0 指
+# "无线维资源，资源是线本身"（与 rk3566 同口径），gpiochip 节点实机编号待真板
+# 核对。
+name = "gpiochip0"
+kind = "gpio"
+channels = 0
+
+[[controller]]
+# Linux i2c 总线：**演练实例（待器件）**——词形 i2c-<N>（host 词形 i2c_bus）；
+# 总线实机编号与在册挂载器件待真板核对。
+name = "i2c1"
+kind = "i2c"
+channels = 0
+
+[[controller]]
+# Linux spidev：**演练实例（待器件）**——词形 spidev-<N>.<CS>（host 词形
+# spi_device）；片选数与总线实机编号待真板核对。
+name = "spidev0"
+kind = "spi"
+channels = 1
+
+[capabilities]
+# 片上 ADC 通道集：**未登记（待器件核对）**——仓内无 K3 绑定，无消费者，本表
+# 不写未核的通道映射；空 = 未声明，不等于"芯片无 ADC"。
+adc_pins = []
+# input-only 脚集：无实机证据，按空集登记——空 = 未声明该约束；待器件核对。
+input_only_pins = []
+# no_open_drain：无实机证据（驱动能力/开漏约束未逐脚核过），显式空；待器件。
+no_open_drain = []
+# 取值规则集不写枚举（§4.6）；platform.rs 只认在册规则名。
+output_capable_pins = "complement(input_only_pins)"
+
+[construction]
+# **显式空表（裁定①：无绑定形态）**——演练装配单（rock3-profiles/reference/
+# spacemit-k3.toml）只走软件面（cognition 四格，无 [[pin]] 末梢），无构造消费者；
+# 引脚绑定面随真板实录落册时按 rr-hal 后端在案符号（backend.rs 真值点）逐条补。
+
+[controller_wordform]
+# host 词形派生表（实-6 (a)）：Linux 词形与 K1/RK3566 同构（主线 Linux SBC 同一
+# sysfs 面），键值对拍上方 [[controller]] 在册名；真板到货若词形有异，随实录同批
+# 修订。K3 官方 Bianbu 3.x 基于 Linux 6.6 LTS，词形前件按主线 Linux 语义登记。
+pwm_chip = "pwm"
+gpio_chip = "gpiochip"
+i2c_bus = "i2c"
+spi_device = "spidev"
