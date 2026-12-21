@@ -3,6 +3,7 @@
 # 装载侧引用化批次完成后，本文件是唯一事实源，机型档只留 harness = "pi4b-board-wiring"。
 # 九字段语义与校验⑦ 判据见 machines/default.toml 头注。
 
+schema = 1
 harness = "pi4b-board-wiring"
 board = "raspberry-pi-4b"
 

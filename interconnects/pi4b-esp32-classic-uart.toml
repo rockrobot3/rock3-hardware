@@ -1,0 +1,27 @@
+# 板间链路：Pi 4B ↔ ESP32 classic（pi4b-host-esp32-classic 机型）。
+# 三线 UART（1.5M 8N1）：Pi GPIO14(TX)→classic GPIO19(RX)、Pi GPIO15(RX)→classic GPIO18(TX)、
+# GND↔GND；两板各自供电（Pi 官方 USB-C、classic 板 J0 USB/外部 5V），链路不是可控电源线组。
+# 真值依据：rock3-tools/firmware/esp32-periph-base/src/board/pins_classic.rs（UART2 TX=18/RX=19）、
+# rock3-profiles/rigs/pi4b-host-esp32-classic.toml [hardware] uart2_tx/rx=18/19、实测 0024.md。
+schema = 1
+name = "pi4b-esp32-classic-uart"
+machine = "pi4b-host-esp32-classic"
+kind = "uart3"
+a = "raspberry-pi-4b"
+b = "esp32-mini"
+power = "self-usb"
+
+[[conductor]]
+a_pin = "GPIO14"
+b_pin = "19"
+role = "tx-rx"
+
+[[conductor]]
+a_pin = "GPIO15"
+b_pin = "18"
+role = "rx-tx"
+
+[[conductor]]
+a_pin = "GND"
+b_pin = "GND"
+role = "ground"

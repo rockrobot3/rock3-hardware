@@ -3,6 +3,7 @@
 # 头注；迁移窗口：machines/spacemit-k3.toml 仍保留同一组 [[wire]] 供 rrd 装载；
 # 装载侧引用化批次完成后，本文件是唯一事实源，机型档只留 harness = "spacemit-k3-wiring"。
 
+schema = 1
 harness = "spacemit-k3-wiring"
 board = "spacemit-k3"
 

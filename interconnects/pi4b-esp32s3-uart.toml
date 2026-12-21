@@ -3,6 +3,7 @@
 # S3 由自身 USB 供电，链路不是可控电源线组。
 schema = 1
 name = "pi4b-esp32s3-uart"
+machine = "pi4b-host-esp32s3"
 kind = "uart3"
 a = "raspberry-pi-4b"
 b = "esp32s3-mini"

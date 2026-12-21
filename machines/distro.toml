@@ -1,3 +1,4 @@
+schema = 1
 kind = "product"
 mode = "host"
 board = "rk3566-zero3"

@@ -1,3 +1,4 @@
+schema = 1
 kind = "rig"
 mode = "host"
 board = "raspberry-pi-4b"

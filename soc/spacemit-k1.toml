@@ -10,12 +10,14 @@
 # gpiochip / i2c-N / spidev-N）与 RK3566 同构——词形登记有 Linux 语义背书；
 # 每控制器 channels 按"本表在册的最小可用通道数"口径写 1（不是已核手册上界），
 # 真板到货后按绑定实录回填。**[construction] 显式空表**（裁定①：无绑定形态）——
-# 仓内尚无 K1 装配单，绑定面随演练装配单（批919 后续）落册再补。
+# 已有演练装配单 rock3-profiles/reference/spacemit-k1.toml（批919，仅 cognition 四格
+# 软件面、无 [[pin]] 末梢），引脚绑定面随真板实录落册时再补。
 schema_version = 1
 platform = "spacemit-k1"
 
-# 无冲突矩阵：仓内尚无 K1 绑定（无装配单），无交叠可言——§4.6 裁定②：空数组
-# 必须显式写。真板绑定落册时逐条比对后回填。
+# 无冲突矩阵：K1 演练装配单（rock3-profiles/reference/spacemit-k1.toml）只走软件面
+# cognition 四格、无 [[pin]] 末梢，无交叠可言——§4.6 裁定②：空数组必须显式写。
+# 真板绑定落册时逐条比对后回填。
 conflict = []
 
 [[controller]]

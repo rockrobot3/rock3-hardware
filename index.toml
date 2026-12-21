@@ -69,11 +69,13 @@ board = "rk3566-zero3"
 file = "components/rk3566-zero3-J5.toml"
 
 [[interconnect]]
-name = "pi4b-esp32-classic-usb"
-file = "interconnects/pi4b-esp32-classic-usb.toml"
+name = "pi4b-esp32-classic-uart"
+machine = "pi4b-host-esp32-classic"
+file = "interconnects/pi4b-esp32-classic-uart.toml"
 
 [[interconnect]]
 name = "pi4b-esp32s3-uart"
+machine = "pi4b-host-esp32s3"
 file = "interconnects/pi4b-esp32s3-uart.toml"
 
 [[harness]]

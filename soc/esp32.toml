@@ -97,8 +97,8 @@ why = "UART2 TX/RX 用 GPIO18/19（批D② 921600 迁定）；GPIO19 与点阵 V
 # 角色第三段留空）。值 = 板侧具名构造路径（esp-idf-hal 具名类型，**不可生成**，
 # §4.5 生成物表第 3 行）。role 段只收 rock3-contracts/capability/roles.toml 在册角色（门 a 对账）。
 # 板侧现役构造两处（board.rs 引脚真值段：LEDC GPIO32 pan / GPIO33 tilt）：
-# esp32-mini.toml [pins] 现只绑 pan——构造表按**芯片事实**收全，⑧ 对账的过滤语义
-# （"构造无绑定是否红"按启用格/绑定集裁剪）归装载门（n1-9）裁定，本表不预裁。
+# esp32-mini 装配单 [[pin]] 已双轴成对绑定 pan/tilt（pan=32 / tilt=33）；构造表按
+# **芯片事实**收全，⑧ 对账的过滤语义（"构造无绑定是否红"按启用格/绑定集裁剪）归装载门（n1-9）裁定，本表不预裁。
 "ledc0:act.axis.pwm:pan" = "ledc"
 "ledc0:act.axis.pwm:tilt" = "ledc"
 

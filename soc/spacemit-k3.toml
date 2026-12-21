@@ -18,8 +18,9 @@
 schema_version = 1
 platform = "spacemit-k3"
 
-# 无冲突矩阵：仓内尚无 K3 绑定（无装配单 [[pin]] 末梢），无交叠可言——
-# §4.6 裁定②：空数组必须显式写。真板绑定落册时逐条比对后回填。
+# 无冲突矩阵：K3 演练装配单（rock3-profiles/reference/spacemit-k3.toml）只走软件面
+# cognition 四格、无 [[pin]] 末梢，无交叠可言——§4.6 裁定②：空数组必须显式写。
+# 真板绑定落册时逐条比对后回填。
 conflict = []
 
 [[controller]]

@@ -19,7 +19,9 @@
 - `boards/`：六块物理板的 SoC 引用、连接器位号与电源树（`rk3566-zero3`、`raspberry-pi-4b`、
   `esp32s3-mini`、`esp32-mini`、`spacemit-k1`、`spacemit-k3`）。
 - `components/`：板上器件实例（当前 `rk3566-zero3-J5` = INA219@0x40）。
-- `interconnects/`：板间链路（Pi↔ESP32 classic 的 USB/FT232、Pi↔ESP32-S3 的三线 UART）。
+- `interconnects/`：板间链路（Pi↔ESP32 classic 的三线 UART、Pi↔ESP32-S3 的三线 UART）。
+  每份以 `machine` 外键指向所属机型（`index.toml` 同名条目同键）；当前为硬件域声明性登记，
+  尚未被 rrd 装载链消费。
 - `harnesses/`：每机一份物理线束（九字段同机型档），是迁移后的线束事实源。
 
 **未在册/评估中**（不新增 `soc` 表，待评估立项）：ESP32 系列扩展（C3/C6/S2 等）
@@ -63,6 +65,8 @@
 
 - 新增机型 = 在 `machines/` 新建 `<machine>.toml`（含 `kind` / `mode`）并在
   `index.toml` 登记，**不改代码**；没有对应装配单的机型文件不生效。
+- 格式均匀性：各事实表顶层带 `schema = 1`（`soc/` 用 `schema_version = 1`）；
+  `machines/` 与 `harnesses/` 的 `schema` 为声明性键，rrd 接线解析器只消费 `[[wire]]`。
 - 电源与地一律显式登记（`[[wire]]`）；不可控电源线组（USB 枚举设备、SPI 模块）
   不立假线，在档头说明。
 - 舵机行程是独立真值（`machines/axis/<machine>-<axis>.toml`），门 ⑨-e 保证"旧行程键名

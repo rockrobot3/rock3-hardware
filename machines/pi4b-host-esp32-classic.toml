@@ -1,3 +1,4 @@
+schema = 1
 kind = "rig"
 mode = "host"
 board = "raspberry-pi-4b"
@@ -9,8 +10,9 @@ harness = "pi4b-host-esp32-classic-wiring"
 # 演练实例取值说明见 rock3-hardware/machines/default.toml 头注。
 #
 # 为什么只有一条：本形态宿主侧不直连任何外设引脚——舵机/OLED/双麦的物理线束在
-# ESP32 classic 板上（board 侧档案归硬件目录，不进本档交叉面），Pi↔板只有一根
-# USB 线（FT232 数据链 + 板自供电），不是可控电源线组，故不立 [[wire]]。
+# ESP32 classic 板上（board 侧档案归硬件目录，不进本档交叉面）。Pi↔板是**三线 UART**
+# 信号链（Pi GPIO14(TX)→classic 19(RX)、Pi GPIO15(RX)→classic 18(TX)、GND↔GND），
+# 两板各自供电，不是可控电源线组，故不立 [[wire]]（链路事实见 interconnects/pi4b-esp32-classic-uart.toml）。
 
 [[wire]]
 # J0 电源入：官方 5V/3A USB-C 适配器 → Pi 5V 轨（本档唯一下游线组；

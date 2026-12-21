@@ -1,5 +1,6 @@
 # 板卡事实：ESP32 微型板（esp32-mini 机型，F-B 桥接微型形态）。
-# 最小接线面：电源入一条 + pan 舵机一条。
+# 最小接线面：电源入一条 + pan/tilt 双轴舵机两条（板侧引脚真值见 pins_classic.rs：
+# LEDC pan=GPIO32 / tilt=GPIO33）。
 schema = 1
 name = "esp32-mini"
 soc = "esp32"
@@ -10,6 +11,10 @@ role = "power-in"
 
 [[connector]]
 id = "J1"
+role = "servo"
+
+[[connector]]
+id = "J2"
 role = "servo"
 
 [[rail]]

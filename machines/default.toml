@@ -1,3 +1,4 @@
+schema = 1
 kind = "reference"
 mode = "host"
 board = "rk3566-zero3"
